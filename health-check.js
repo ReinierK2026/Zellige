@@ -7,10 +7,10 @@
     { key: 'ctl', name: 'Controls' }, { key: 'liq', name: 'Liquidity' }, { key: 'risk', name: 'Enrolment & risk' }];
   var TIE = { liq: 0, ctl: 1, risk: 2, gov: 3, plan: 4 };
   var BANDS = [
-    [75, 'Strong foundations', 'Well governed. The next step is usually long-range scenarios and capital planning.'],
-    [50, 'Solid, with gaps', 'Good basics, with one or two exposed areas. Those are what a board or accreditor probes first.'],
-    [30, 'Needs attention', 'Several fundamentals need work. Fix them in order, starting with cash and controls.'],
-    [0, 'Time for an independent review', 'The board is carrying risk it can’t see. An outside view would set priorities quickly.']];
+    [75, 'Well-established financial management', 'Your school’s financial management is well established. The natural next step is long-range scenario and capital planning.'],
+    [50, 'Sound foundations, with areas to strengthen', 'Sound foundations, with one or two areas to strengthen. These are what your board or an accreditation team is likely to examine first.'],
+    [30, 'Several areas require attention', 'Several fundamentals would benefit from attention. Address them in order, starting with cash and controls.'],
+    [0, 'Independent review recommended', 'Your board may be carrying financial risk it cannot fully see. An independent review would help set priorities quickly.']];
   var FLAGS = [
     [9, 'Cash at the low point covers less than one month of costs, or isn’t known.'],
     [7, 'Significant audit deficiencies are still open, or there is no external audit.'],

@@ -54,9 +54,9 @@ document.querySelectorAll('[data-reset]').forEach(function (btn) {
     var band = 'Answer the questions to see your score';
     var advice = 'Your overall score appears here as you answer.';
     if (answered) {
-      if (score >= 80) { band = 'Strong foundations'; advice = 'Your finance function looks well governed. The next step is usually long-range scenarios and capital planning.'; }
-      else if (score >= 55) { band = 'Solid, with gaps'; advice = 'Good basics, with at least one exposed area. That is usually the first thing a board or accreditor probes.'; }
-      else { band = 'Needs attention'; advice = 'Several fundamentals need work. Fractional CFO support would set priorities and fix them in order.'; }
+      if (score >= 80) { band = 'Well-established financial management'; advice = 'Your finance function looks well governed. The next step is usually long-range scenarios and capital planning.'; }
+      else if (score >= 55) { band = 'Sound foundations, with areas to strengthen'; advice = 'Sound foundations, with at least one area to strengthen. That is usually the first thing a board or accreditation team examines.'; }
+      else { band = 'Several areas require attention'; advice = 'Several fundamentals need work. Fractional CFO support would set priorities and fix them in order.'; }
       if (!done) band += ' · so far';
     }
     document.getElementById('band').textContent = band;
