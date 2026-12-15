@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Finance Health Check · Zellige</title>
-<meta name="description" content="Ten questions on planning, governance, controls, liquidity and risk. Score your school’s finance function in five minutes.">
+<meta name="description" content="Fifteen questions on planning, governance, controls, liquidity and enrolment risk. See your school’s score, area by area, in about eight minutes.">
 <meta property="og:title" content="Finance Health Check · Zellige">
-<meta property="og:description" content="Ten questions on planning, governance, controls, liquidity and risk. Score your school’s finance function in five minutes.">
+<meta property="og:description" content="Fifteen questions on planning, governance, controls, liquidity and enrolment risk. See your school’s score, area by area, in about eight minutes.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#14213D">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -14,6 +14,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&display=swap">
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="health-check.css">
 </head>
 <body>
 <header class="site-head">
@@ -29,170 +30,227 @@
 </div>
 </header>
 <main>
-<section class="hero">
-<div class="wrap stack">
-<span class="eyebrow">Free self-assessment · 5 minutes · Confidential</span>
+<section class="hero"><div class="wrap stack">
+<span class="eyebrow">Free self-assessment · About 8 minutes · Confidential</span>
 <h1>School Finance Health Check</h1>
-<p class="lede">Ten questions across planning, governance, controls, liquidity and risk, based on published guidance from school accreditors, finance bodies and charity regulators. Your score builds as you go.</p>
+<p class="lede">Fifteen questions that finance committees, accreditors and auditors ask about a school’s finances. Pick the answer that best describes your school today. Your score, area by area, and your top three priorities appear as you go. You don’t need to sign up to see them.</p>
+</div></section>
+<section class="band"><div class="wrap hc-grid">
+<form class="hc-main" id="hcQuiz" onsubmit="return false" novalidate>
+<fieldset class="hc-block" id="hcProfile"><legend class="area-head"><span>About your school</span><span class="src">Not scored · Under a minute</span></legend>
+<p class="muted hc-note">These help us tailor your results. They are optional.</p>
+<fieldset class="hc-prof" data-prof="role"><legend>Your role</legend><div class="hc-chips">
+<label><input type="radio" name="p_role" value="Head of School" data-i="0"><span>Head of School</span></label>
+<label><input type="radio" name="p_role" value="Board chair or finance committee" data-i="1"><span>Board chair or finance committee</span></label>
+<label><input type="radio" name="p_role" value="Business manager or finance director" data-i="2"><span>Business manager or finance director</span></label>
+<label><input type="radio" name="p_role" value="Owner or investor" data-i="3"><span>Owner or investor</span></label>
+<label><input type="radio" name="p_role" value="Other" data-i="4"><span>Other</span></label>
+</div></fieldset>
+<fieldset class="hc-prof" data-prof="size"><legend>Number of students</legend><div class="hc-chips">
+<label><input type="radio" name="p_size" value="Under 300" data-i="0"><span>Under 300</span></label>
+<label><input type="radio" name="p_size" value="300–699" data-i="1"><span>300–699</span></label>
+<label><input type="radio" name="p_size" value="700–1,199" data-i="2"><span>700–1,199</span></label>
+<label><input type="radio" name="p_size" value="1,200+" data-i="3"><span>1,200+</span></label>
+</div></fieldset>
+<fieldset class="hc-prof" data-prof="ownership"><legend>How the school is run</legend><div class="hc-chips">
+<label><input type="radio" name="p_ownership" value="Not-for-profit with a board" data-i="0"><span>Not-for-profit with a board</span></label>
+<label><input type="radio" name="p_ownership" value="Family or founder owned" data-i="1"><span>Family or founder owned</span></label>
+<label><input type="radio" name="p_ownership" value="Part of a school group" data-i="2"><span>Part of a school group</span></label>
+<label><input type="radio" name="p_ownership" value="Other" data-i="3"><span>Other</span></label>
+</div></fieldset>
+<fieldset class="hc-prof" data-prof="finance_lead"><legend>Who leads finance today?</legend><div class="hc-chips">
+<label><input type="radio" name="p_finance_lead" value="A CFO or finance director, in post more than 12 months" data-i="0"><span>A CFO or finance director, in post more than 12 months</span></label>
+<label><input type="radio" name="p_finance_lead" value="A finance lead who is new in the last 12 months" data-i="1"><span>A finance lead who is new in the last 12 months</span></label>
+<label><input type="radio" name="p_finance_lead" value="The post is vacant, or someone is covering" data-i="2"><span>The post is vacant, or someone is covering</span></label>
+<label><input type="radio" name="p_finance_lead" value="A business manager or bursar, no senior finance role" data-i="3"><span>A business manager or bursar, no senior finance role</span></label>
+<label><input type="radio" name="p_finance_lead" value="The Head or an external accountant" data-i="4"><span>The Head or an external accountant</span></label>
+</div></fieldset>
+<fieldset class="hc-prof" data-prof="coming_up"><legend>Anything coming up in the next 12 months? Tick any.</legend><div class="hc-chips">
+<label><input type="checkbox" name="p_coming_up" value="Accreditation visit" data-i="0"><span>Accreditation visit</span></label>
+<label><input type="checkbox" name="p_coming_up" value="New board chair or treasurer" data-i="1"><span>New board chair or treasurer</span></label>
+<label><input type="checkbox" name="p_coming_up" value="Building or capital project" data-i="2"><span>Building or capital project</span></label>
+<label><input type="checkbox" name="p_coming_up" value="Fee review" data-i="3"><span>Fee review</span></label>
+<label><input type="checkbox" name="p_coming_up" value="Audit findings to close" data-i="4"><span>Audit findings to close</span></label>
+<label><input type="checkbox" name="p_coming_up" value="None of these" data-i="5"><span>None of these</span></label>
+</div></fieldset>
+</fieldset>
+<fieldset class="hc-block" data-area="plan"><legend class="area-head"><span>Planning</span><span class="src" data-area-progress="plan"></span></legend>
+<fieldset class="hq" data-q="0" data-area="plan" data-step="Build a five-year model linking enrolment, staffing, fees and capital, and take it to the board for approval."><legend><span class="num">01</span><span class="qt">Do we have a five-year financial plan tied to our strategy?</span></legend><div class="hq-opts">
+<label><input type="radio" name="q0" value="0"><span class="lv">No multi-year plan</span></label>
+<label><input type="radio" name="q0" value="1"><span class="lv">A plan exists but isn’t board-approved or linked to strategy</span></label>
+<label><input type="radio" name="q0" value="2"><span class="lv">Board-approved plan linking enrolment, staffing, fees and capital</span></label>
+<label><input type="radio" name="q0" value="3"><span class="lv">Refreshed every year and used to test major decisions</span></label>
+<label class="dk"><input type="radio" name="q0" value="dk"><span class="lv">Don’t know</span></label>
+</div></fieldset>
+<fieldset class="hq" data-q="1" data-area="plan" data-step="Rebuild next year’s budget from enrolment by grade, class sections and the staffing plan."><legend><span class="num">02</span><span class="qt">How is the annual budget built?</span></legend><div class="hq-opts">
+<label><input type="radio" name="q1" value="0"><span class="lv">Last year plus a percentage</span></label>
+<label><input type="radio" name="q1" value="1"><span class="lv">Some lines are built from drivers</span></label>
+<label><input type="radio" name="q1" value="2"><span class="lv">Built from enrolment, class sections and the staffing plan</span></label>
+<label><input type="radio" name="q1" value="3"><span class="lv">Driver-based, and the board sees the key assumptions and sensitivities</span></label>
+<label class="dk"><input type="radio" name="q1" value="dk"><span class="lv">Don’t know</span></label>
+</div></fieldset>
+<fieldset class="hq" data-q="2" data-area="plan" data-step="Cost next year’s staffing plan first, then set the fee from it and test it against nearby schools."><legend><span class="num">03</span><span class="qt">How is next year’s fee set?</span></legend><div class="hq-opts">
+<label><input type="radio" name="q2" value="0"><span class="lv">Last year’s fee plus a rise, or matching competitors</span></label>
+<label><input type="radio" name="q2" value="1"><span class="lv">Costs are considered informally</span></label>
+<label><input type="radio" name="q2" value="2"><span class="lv">Built from next year’s staffing plan and known cost increases</span></label>
+<label><input type="radio" name="q2" value="3"><span class="lv">Also tested against nearby schools and a multi-year fee path</span></label>
+<label class="dk"><input type="radio" name="q2" value="dk"><span class="lv">Don’t know</span></label>
+</div></fieldset>
+<fieldset class="hq" data-q="3" data-area="plan" data-step="Require a 3-to-5-year cost sheet (salary, benefits, housing, scale movement) before any new post is approved."><legend><span class="num">04</span><span class="qt">Does every new post come with its full multi-year cost?</span></legend><div class="hq-opts">
+<label><input type="radio" name="q3" value="0"><span class="lv">Salary only</span></label>
+<label><input type="radio" name="q3" value="1"><span class="lv">First-year cost</span></label>
+<label><input type="radio" name="q3" value="2"><span class="lv">Salary, benefits, housing and scale movement over 3 to 5 years</span></label>
+<label><input type="radio" name="q3" value="3"><span class="lv">Also tracked against an agreed staff-cost-to-income target</span></label>
+<label class="dk"><input type="radio" name="q3" value="dk"><span class="lv">Don’t know</span></label>
+</div></fieldset>
+</fieldset>
+<fieldset class="hc-block" data-area="gov"><legend class="area-head"><span>Governance and reporting</span><span class="src" data-area-progress="gov"></span></legend>
+<fieldset class="hq" data-q="4" data-area="gov" data-step="Agree a one-page finance summary with the committee chair: enrolment, cash, forecast and decisions needed."><legend><span class="num">05</span><span class="qt">What finance report does the board or finance committee receive?</span></legend><div class="hq-opts">
+<label><input type="radio" name="q4" value="0"><span class="lv">No regular report, or raw accounts</span></label>
+<label><input type="radio" name="q4" value="1"><span class="lv">Accounts that are hard to read or challenge</span></label>
+<label><input type="radio" name="q4" value="2"><span class="lv">A regular pack with budget vs. actual and a full-year forecast</span></label>
+<label><input type="radio" name="q4" value="3"><span class="lv">A one-page summary (enrolment, cash, forecast, decisions needed) that the committee actively challenges</span></label>
+<label class="dk"><input type="radio" name="q4" value="dk"><span class="lv">Don’t know</span></label>
+</div></fieldset>
+<fieldset class="hq" data-q="5" data-area="gov" data-step="Draft a reserve policy with a target level, permitted uses and a rebuild timeline, for board approval."><legend><span class="num">06</span><span class="qt">Do we have a reserve policy?</span></legend><div class="hq-opts">
+<label><input type="radio" name="q5" value="0"><span class="lv">None</span></label>
+<label><input type="radio" name="q5" value="1"><span class="lv">An informal target</span></label>
+<label><input type="radio" name="q5" value="2"><span class="lv">A written, board-approved policy with a target level</span></label>
+<label><input type="radio" name="q5" value="3"><span class="lv">Reviewed yearly, and we are inside it or have a rebuild plan</span></label>
+<label class="dk"><input type="radio" name="q5" value="dk"><span class="lv">Don’t know</span></label>
+</div></fieldset>
+<fieldset class="hq" data-q="6" data-area="gov" data-step="Write down who can approve what, up to which amount, and have the board approve it."><legend><span class="num">07</span><span class="qt">Are delegations of authority and approval limits documented?</span></legend><div class="hq-opts">
+<label><input type="radio" name="q6" value="0"><span class="lv">Not written down</span></label>
+<label><input type="radio" name="q6" value="1"><span class="lv">Written, but outdated or not always followed</span></label>
+<label><input type="radio" name="q6" value="2"><span class="lv">Documented and followed</span></label>
+<label><input type="radio" name="q6" value="3"><span class="lv">Reviewed regularly and tested by the auditor with no exceptions</span></label>
+<label class="dk"><input type="radio" name="q6" value="dk"><span class="lv">Don’t know</span></label>
+</div></fieldset>
+</fieldset>
+<fieldset class="hc-block" data-area="ctl"><legend class="area-head"><span>Controls and audit</span><span class="src" data-area-progress="ctl"></span></legend>
+<fieldset class="hq" data-q="7" data-area="ctl" data-step="List every open management-letter point with an owner and a date, and report progress at each finance committee."><legend><span class="num">08</span><span class="qt">Where do the points in our last audit management letter stand?</span></legend><div class="hq-opts">
+<label><input type="radio" name="q7" value="0"><span class="lv">Significant deficiencies still open, or no external audit</span></label>
+<label><input type="radio" name="q7" value="1"><span class="lv">Points open with no owner or date</span></label>
+<label><input type="radio" name="q7" value="2"><span class="lv">Most closed; each open point has an owner and a date</span></label>
+<label><input type="radio" name="q7" value="3"><span class="lv">All closed, with progress reported to the finance committee</span></label>
+<label class="dk"><input type="radio" name="q7" value="dk"><span class="lv">Don’t know</span></label>
+</div></fieldset>
+<fieldset class="hq" data-q="8" data-area="ctl" data-step="Split supplier set-up, payroll changes and payment release between two people, starting this month."><legend><span class="num">09</span><span class="qt">Can one person set up a supplier or a payroll change and also release the payment?</span></legend><div class="hq-opts">
+<label><input type="radio" name="q8" value="0"><span class="lv">Yes</span></label>
+<label><input type="radio" name="q8" value="1"><span class="lv">In some cases</span></label>
+<label><input type="radio" name="q8" value="2"><span class="lv">No; two people are needed for every payment and payroll change</span></label>
+<label><input type="radio" name="q8" value="3"><span class="lv">Also, bank and payroll are reconciled monthly and reviewed by someone else</span></label>
+<label class="dk"><input type="radio" name="q8" value="dk"><span class="lv">Don’t know</span></label>
+</div></fieldset>
+</fieldset>
+<fieldset class="hc-block" data-area="liq"><legend class="area-head"><span>Liquidity</span><span class="src" data-area-progress="liq"></span></legend>
+<fieldset class="hq" data-q="9" data-area="liq" data-step="Map cash month by month to find the low point of the year, and agree a minimum cash level with the board."><legend><span class="num">10</span><span class="qt">At the lowest point of the year, how many months of operating costs does our unrestricted cash cover?</span></legend><div class="hq-opts">
+<label><input type="radio" name="q9" value="0"><span class="lv">Under 1 month, or we don’t know</span></label>
+<label><input type="radio" name="q9" value="1"><span class="lv">1 to 3 months</span></label>
+<label><input type="radio" name="q9" value="2"><span class="lv">3 to 6 months</span></label>
+<label><input type="radio" name="q9" value="3"><span class="lv">More than 6 months, and we track it monthly</span></label>
+<label class="dk"><input type="radio" name="q9" value="dk"><span class="lv">Don’t know</span></label>
+</div></fieldset>
+<fieldset class="hq" data-q="10" data-area="liq" data-step="Start a monthly full-year forecast alongside the budget, plus a rolling 12-month cash forecast."><legend><span class="num">11</span><span class="qt">How often do we update the full-year forecast?</span></legend><div class="hq-opts">
+<label><input type="radio" name="q10" value="0"><span class="lv">Never; we only have the budget</span></label>
+<label><input type="radio" name="q10" value="1"><span class="lv">Once, at mid-year</span></label>
+<label><input type="radio" name="q10" value="2"><span class="lv">At least every quarter</span></label>
+<label><input type="radio" name="q10" value="3"><span class="lv">Every month, plus a rolling 12-month cash forecast</span></label>
+<label class="dk"><input type="radio" name="q10" value="dk"><span class="lv">Don’t know</span></label>
+</div></fieldset>
+<fieldset class="hq" data-q="11" data-area="liq" data-step="List income and costs by currency, and model a 10% move in your main currency at budget time."><legend><span class="num">12</span><span class="qt">Do we model how currency movements affect salaries, fees and suppliers?</span></legend><div class="hq-opts">
+<label><input type="radio" name="q11" value="0"><span class="lv">Not considered</span></label>
+<label><input type="radio" name="q11" value="1"><span class="lv">Discussed informally</span></label>
+<label><input type="radio" name="q11" value="2"><span class="lv">Modelled at budget time</span></label>
+<label><input type="radio" name="q11" value="3"><span class="lv">Modelled, with a board-agreed approach to currency risk</span></label>
+<label class="dk"><input type="radio" name="q11" value="dk"><span class="lv">Don’t know</span></label>
+</div></fieldset>
+</fieldset>
+<fieldset class="hc-block" data-area="risk"><legend class="area-head"><span>Enrolment and risk</span><span class="src" data-area-progress="risk"></span></legend>
+<fieldset class="hq" data-q="12" data-area="risk" data-step="Calculate the enrolment at which fees cover the full cost of running the school, and update it each budget."><legend><span class="num">13</span><span class="qt">Do we know our break-even enrolment?</span></legend><div class="hq-opts">
+<label><input type="radio" name="q12" value="0"><span class="lv">Not calculated</span></label>
+<label><input type="radio" name="q12" value="1"><span class="lv">A rough estimate</span></label>
+<label><input type="radio" name="q12" value="2"><span class="lv">Calculated and updated each budget</span></label>
+<label><input type="radio" name="q12" value="3"><span class="lv">Tracked against actual enrolment and updated when staffing or buildings change</span></label>
+<label class="dk"><input type="radio" name="q12" value="dk"><span class="lv">Don’t know</span></label>
+</div></fieldset>
+<fieldset class="hq" data-q="13" data-area="risk" data-step="Model −5% and −10% enrolment, list the changes you would make in order with the saving from each, and share it with the board."><legend><span class="num">14</span><span class="qt">If enrolment fell 10% next August, do we know what we would change first?</span></legend><div class="hq-opts">
+<label><input type="radio" name="q13" value="0"><span class="lv">Not tested</span></label>
+<label><input type="radio" name="q13" value="1"><span class="lv">Discussed informally</span></label>
+<label><input type="radio" name="q13" value="2"><span class="lv">The board has seen a −5% and −10% scenario in the last 12 months</span></label>
+<label><input type="radio" name="q13" value="3"><span class="lv">Plus a written plan listing the changes in order, with the saving from each</span></label>
+<label class="dk"><input type="radio" name="q13" value="dk"><span class="lv">Don’t know</span></label>
+</div></fieldset>
+<fieldset class="hq" data-q="14" data-area="risk" data-step="Add your top five financial risks to the register, each with an owner and an action, and review them each term."><legend><span class="num">15</span><span class="qt">Do we keep a risk register that includes financial risks?</span></legend><div class="hq-opts">
+<label><input type="radio" name="q14" value="0"><span class="lv">No register</span></label>
+<label><input type="radio" name="q14" value="1"><span class="lv">A register the board doesn’t review</span></label>
+<label><input type="radio" name="q14" value="2"><span class="lv">The board reviews it at least once a year</span></label>
+<label><input type="radio" name="q14" value="3"><span class="lv">Financial risks have owners and actions, and are reviewed each term</span></label>
+<label class="dk"><input type="radio" name="q14" value="dk"><span class="lv">Don’t know</span></label>
+</div></fieldset>
+</fieldset>
+<fieldset class="hc-block" id="hcConcerns"><legend class="area-head"><span>Anything else on your mind?</span><span class="src">Optional · Not scored</span></legend>
+<p class="muted hc-note">Is anything else about your school’s finances worrying you? Tick any that apply.</p><div class="hc-chips">
+<label><input type="checkbox" name="concern" value="Tax or labour-law compliance"><span>Tax or labour-law compliance</span></label>
+<label><input type="checkbox" name="concern" value="Dealings between the school and its owners or related parties"><span>Dealings between the school and its owners or related parties</span></label>
+<label><input type="checkbox" name="concern" value="Teacher housing, visa or relocation costs"><span>Teacher housing, visa or relocation costs</span></label>
+<label><input type="checkbox" name="concern" value="Currency controls or moving money out of the country"><span>Currency controls or moving money out of the country</span></label>
+<label><input type="checkbox" name="concern" value="Finance systems or software"><span>Finance systems or software</span></label>
+</div><label class="hc-text"><span>Anything else?</span><textarea id="hcConcernNote" rows="3" maxlength="1000"></textarea></label></fieldset>
+<div class="hc-method">
+<p><strong>How the Health Check was built.</strong> The fifteen questions reflect what school accreditors, finance committees and auditors look for in a well-run school finance function. They draw on published guidance from NBOA, GFOA, the COSO internal control framework and the finance standards used by international school accreditors. Benchmarks such as three months of operating costs in reserve are common reference points, not rules. The right level for your school depends on its ownership, size and risks.</p>
+<p><strong>Who is behind it.</strong> Zellige was founded by Reinier Kirsten, a chartered accountant (CA(SA)) with an MBA and ASBO’s school finance certification (SFO). He brings 13 years in corporate finance and 5 years working with international schools. Your answers are confidential, are never shared, and are used only to prepare your report.</p>
 </div>
-</section>
-
-<section class="band">
-<div class="wrap hc-grid">
-<div>
-<div class="area">
-<div class="area-head"><span>Planning</span><span class="src">GFOA · NEASC · NBOA</span></div>
-<div class="q">
-<span class="num">01</span>
-<span>We have a board-approved financial plan covering at least five years.</span>
-<div class="opts" role="radiogroup" aria-label="We have a board-approved financial plan covering at least five years.">
-<button type="button" role="radio" aria-checked="false" data-q="0" data-v="2">Yes</button>
-<button type="button" role="radio" aria-checked="false" data-q="0" data-v="1">Partly</button>
-<button type="button" role="radio" aria-checked="false" data-q="0" data-v="0">No</button>
-</div>
-</div><div class="q">
-<span class="num">02</span>
-<span>Our budget is built from enrolment and staffing drivers, not last year plus a percentage.</span>
-<div class="opts" role="radiogroup" aria-label="Our budget is built from enrolment and staffing drivers, not last year plus a percentage.">
-<button type="button" role="radio" aria-checked="false" data-q="1" data-v="2">Yes</button>
-<button type="button" role="radio" aria-checked="false" data-q="1" data-v="1">Partly</button>
-<button type="button" role="radio" aria-checked="false" data-q="1" data-v="0">No</button>
-</div>
-</div>
-</div><div class="area">
-<div class="area-head"><span>Governance</span><span class="src">Charity Commission CC8 · CC19</span></div>
-<div class="q">
-<span class="num">03</span>
-<span>Our finance committee receives a clear monthly or termly pack it can challenge.</span>
-<div class="opts" role="radiogroup" aria-label="Our finance committee receives a clear monthly or termly pack it can challenge.">
-<button type="button" role="radio" aria-checked="false" data-q="2" data-v="2">Yes</button>
-<button type="button" role="radio" aria-checked="false" data-q="2" data-v="1">Partly</button>
-<button type="button" role="radio" aria-checked="false" data-q="2" data-v="0">No</button>
-</div>
-</div><div class="q">
-<span class="num">04</span>
-<span>We have written reserve and investment policies the board has approved and reviews yearly.</span>
-<div class="opts" role="radiogroup" aria-label="We have written reserve and investment policies the board has approved and reviews yearly.">
-<button type="button" role="radio" aria-checked="false" data-q="3" data-v="2">Yes</button>
-<button type="button" role="radio" aria-checked="false" data-q="3" data-v="1">Partly</button>
-<button type="button" role="radio" aria-checked="false" data-q="3" data-v="0">No</button>
-</div>
-</div>
-</div><div class="area">
-<div class="area-head"><span>Controls</span><span class="src">ISA / AU-C 265 · CC8</span></div>
-<div class="q">
-<span class="num">05</span>
-<span>Our last audit reported no significant deficiencies or material weaknesses in internal control.</span>
-<div class="opts" role="radiogroup" aria-label="Our last audit reported no significant deficiencies or material weaknesses in internal control.">
-<button type="button" role="radio" aria-checked="false" data-q="4" data-v="2">Yes</button>
-<button type="button" role="radio" aria-checked="false" data-q="4" data-v="1">Partly</button>
-<button type="button" role="radio" aria-checked="false" data-q="4" data-v="0">No</button>
-</div>
-</div><div class="q">
-<span class="num">06</span>
-<span>Delegations of authority and approval limits are documented and followed.</span>
-<div class="opts" role="radiogroup" aria-label="Delegations of authority and approval limits are documented and followed.">
-<button type="button" role="radio" aria-checked="false" data-q="5" data-v="2">Yes</button>
-<button type="button" role="radio" aria-checked="false" data-q="5" data-v="1">Partly</button>
-<button type="button" role="radio" aria-checked="false" data-q="5" data-v="0">No</button>
-</div>
-</div>
-</div><div class="area">
-<div class="area-head"><span>Liquidity</span><span class="src">NBOA · NORI · GFOA</span></div>
-<div class="q">
-<span class="num">07</span>
-<span>We hold at least three months (25%) of annual operating expenses in unrestricted cash or reserves.</span>
-<div class="opts" role="radiogroup" aria-label="We hold at least three months (25%) of annual operating expenses in unrestricted cash or reserves.">
-<button type="button" role="radio" aria-checked="false" data-q="6" data-v="2">Yes</button>
-<button type="button" role="radio" aria-checked="false" data-q="6" data-v="1">Partly</button>
-<button type="button" role="radio" aria-checked="false" data-q="6" data-v="0">No</button>
-</div>
-</div><div class="q">
-<span class="num">08</span>
-<span>We model how currency movements affect salaries, fees and suppliers.</span>
-<div class="opts" role="radiogroup" aria-label="We model how currency movements affect salaries, fees and suppliers.">
-<button type="button" role="radio" aria-checked="false" data-q="7" data-v="2">Yes</button>
-<button type="button" role="radio" aria-checked="false" data-q="7" data-v="1">Partly</button>
-<button type="button" role="radio" aria-checked="false" data-q="7" data-v="0">No</button>
-</div>
-</div>
-</div><div class="area">
-<div class="area-head"><span>Risk</span><span class="src">Charity Commission CC26</span></div>
-<div class="q">
-<span class="num">09</span>
-<span>We maintain a risk register that the board reviews at least annually.</span>
-<div class="opts" role="radiogroup" aria-label="We maintain a risk register that the board reviews at least annually.">
-<button type="button" role="radio" aria-checked="false" data-q="8" data-v="2">Yes</button>
-<button type="button" role="radio" aria-checked="false" data-q="8" data-v="1">Partly</button>
-<button type="button" role="radio" aria-checked="false" data-q="8" data-v="0">No</button>
-</div>
-</div><div class="q">
-<span class="num">10</span>
-<span>We have tested what an enrolment drop of at least 10% would do to our finances.</span>
-<div class="opts" role="radiogroup" aria-label="We have tested what an enrolment drop of at least 10% would do to our finances.">
-<button type="button" role="radio" aria-checked="false" data-q="9" data-v="2">Yes</button>
-<button type="button" role="radio" aria-checked="false" data-q="9" data-v="1">Partly</button>
-<button type="button" role="radio" aria-checked="false" data-q="9" data-v="0">No</button>
-</div>
-</div>
-</div>
-<p class="muted" style="font-size:.9rem">Questions are based on guidance from NEASC accreditation standards, NBOA, GFOA and the UK Charity Commission (reserves, internal controls and risk management). Benchmarks are reference points, not rules. Every school’s right level depends on its own risks.</p>
-</div>
-
-<aside class="score" id="score">
-<span class="eyebrow" id="progress">0 of 10 answered</span>
+</form>
+<aside class="score" id="score" aria-live="polite">
+<span class="eyebrow" id="progress">0 of 15 answered</span>
 <div class="bar"><i id="progressFill"></i></div>
 <div class="stack" style="gap:8px">
 <div style="display:flex;align-items:baseline;gap:6px"><span class="big" id="scoreText">…</span><span class="muted" style="font-size:1.1rem">/ 100</span></div>
-<span style="font-size:.8rem;letter-spacing:.1em;text-transform:uppercase" id="band">Answer the questions to see your score</span>
-<p class="muted" style="font-size:.95rem" id="advice">Your overall score appears here as you answer.</p>
+<span class="hc-band" id="band">Answer the questions to see your score</span>
+<p class="muted" style="font-size:.95rem" id="advice">Your score builds as you answer.</p>
 </div>
-
-<div class="locked" id="locked" hidden>
-<span class="eyebrow">Breakdown by area</span>
-<div class="blur" aria-hidden="true">
-<div class="row"><span>Planning</span><i style="width:75%"></i></div>
-<div class="row"><span>Governance</span><i style="width:50%"></i></div>
-<div class="row"><span>Controls</span><i style="width:100%"></i></div>
-<div class="row"><span>Liquidity</span><i style="width:25%"></i></div>
-<div class="row"><span>Risk</span><i style="width:50%"></i></div>
-<span style="font-size:.9rem">Your most exposed area, and the first three things to fix.</span>
-</div>
-<div class="over"><div><span class="t">In the consultation call</span><span class="muted" id="lockNote">Book a short call below to see the detail.</span></div></div>
-</div>
-
+<div class="hc-areas" id="hcAreasView"></div>
+<div id="hcFlags" class="hc-flags" hidden></div>
+<div id="hcPri" class="hc-pri" hidden></div>
+<div id="hcDk" class="muted hc-dk" hidden></div>
+<button type="button" class="link hc-print" id="hcPrint" hidden>Print or save my results</button>
 <div id="hcForm" hidden>
-<form class="live" novalidate data-form>
+<form class="live" novalidate data-form action="https://formspree.io/f/xrpkklld" method="POST">
 <div class="stack" style="border-top:1px solid var(--line);padding-top:18px">
-<h2 style="font-size:1.35rem">Want the detail behind your score?</h2>
-<p class="muted" style="font-size:.95rem">The breakdown by area, where you’re most exposed and what to fix first are covered in a short, confidential consultation call. No obligation.</p>
+<h2 style="font-size:1.35rem">Get your personalised report</h2>
+<p class="muted" style="font-size:.95rem">We’ll email you a short report to take to your finance committee, and offer a free 30-minute call to talk it through. No obligation.</p>
 <div><label for="name">Name</label><input id="name" name="name" autocomplete="name" required></div>
 <div><label for="email">Work email</label><input id="email" name="email" type="email" autocomplete="email" required></div>
-<div><label for="role">Your role</label><select id="role" name="role"><option>Head of School</option><option>Board chair / Finance committee</option><option>Business Manager / Director of Finance</option><option>Owner / Investor</option><option>Other</option></select></div>
 <div><label for="school">School</label><input id="school" name="school" autocomplete="organization" required></div>
-<div><label for="city">City</label><select id="city" name="city" required><option value="" disabled selected>Select a city</option><optgroup label="Taiwan"><option>Taipei</option><option>Taichung</option><option>Kaohsiung</option><option>Hsinchu</option></optgroup><optgroup label="Hong Kong SAR"><option>Hong Kong</option></optgroup><optgroup label="Mainland China"><option>Beijing</option><option>Shanghai</option><option>Shenzhen</option><option>Guangzhou</option><option>Suzhou</option></optgroup><optgroup label="Japan"><option>Tokyo</option><option>Yokohama</option><option>Osaka</option><option>Kobe</option></optgroup><optgroup label="South Korea"><option>Seoul</option><option>Busan</option></optgroup><optgroup label="Singapore"><option>Singapore</option></optgroup><optgroup label="Malaysia"><option>Kuala Lumpur</option><option>Penang</option><option>Johor Bahru</option></optgroup><optgroup label="Thailand"><option>Bangkok</option><option>Chiang Mai</option><option>Phuket</option></optgroup><optgroup label="Vietnam"><option>Ho Chi Minh City</option><option>Hanoi</option></optgroup><optgroup label="Indonesia"><option>Jakarta</option><option>Bali</option><option>Surabaya</option></optgroup><optgroup label="Philippines"><option>Manila</option></optgroup><optgroup label="Cambodia"><option>Phnom Penh</option></optgroup><optgroup label="Myanmar"><option>Yangon</option></optgroup><optgroup label="Mongolia"><option>Ulaanbaatar</option></optgroup><optgroup label="India"><option>Mumbai</option><option>Delhi</option><option>Bengaluru</option></optgroup><option>Other</option></select></div>
-<input type="hidden" name="score" id="hcScore"><input type="hidden" name="answers" id="hcAnswers">
-<button class="btn btn-coral btn-lg" type="submit">Book my consultation call →</button>
-<span class="muted" style="font-size:.85rem">Your answers are shared only with us and used only to prepare our conversation.</span>
+<div><label for="city">City</label><input id="city" name="city" autocomplete="address-level2"></div>
+<input type="hidden" name="_subject" id="hcSubject" value="New Finance Health Check lead">
+<input type="hidden" name="lead_flag" id="hf_lead"><input type="hidden" name="overall_score" id="hf_score"><input type="hidden" name="band" id="hf_band">
+<input type="hidden" name="area_scores" id="hf_areas"><input type="hidden" name="red_flags" id="hf_flags"><input type="hidden" name="top_priorities" id="hf_pri">
+<input type="hidden" name="profile" id="hf_profile"><input type="hidden" name="answers" id="hf_answers"><input type="hidden" name="dont_know" id="hf_dk">
+<input type="hidden" name="other_concerns" id="hf_concerns">
+<input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true">
+<p class="muted" role="alert" hidden style="font-size:.9rem;color:#B23A1E">Sorry, that didn’t send. Please try again, or email us directly.</p>
+<button class="btn btn-coral btn-lg" type="submit">Send me my report →</button>
+<span class="muted" style="font-size:.85rem">Your answers are shared only with us and used only to prepare your report and our conversation.</span>
 </div>
 </form>
 <div class="sent">
 <span class="eyebrow">Request received</span>
-<h2 style="font-size:1.35rem">Thank you. We’ll be in touch to arrange a time.</h2>
-<p class="muted" style="font-size:.95rem">We’ll email you with a few times in your time zone and bring your full breakdown to the call.</p>
+<h2 style="font-size:1.35rem">Thank you. Your report is on its way.</h2>
+<p class="muted" style="font-size:.95rem">We’ll email your report with a few times for a call, in your time zone.</p>
 </div>
 </div>
-
-<button class="link" type="button" id="hcReset" style="background:none;border:0;cursor:pointer;font:inherit;color:var(--muted);text-decoration:underline;align-self:flex-start">Start again</button>
+<button class="link hc-reset" type="button" id="hcReset">Start again</button>
 </aside>
-</div>
-</section>
+</div></section>
+<a class="hc-mini" id="hcMini" href="#score" hidden><span id="hcMiniText">0 of 15 answered</span><span>Score <b id="hcMiniScore">–</b> · See results ↓</span></a>
 <section class="dark">
 <div class="wrap cta-band">
 <div class="stack" style="max-width:56ch">
 <span class="eyebrow">Next step</span>
 <h2>Want an independent view behind your answers?</h2>
-<p class="lede">The Independent Review turns these ten questions into a five-year model, stress tests and a board memo.</p>
+<p class="lede">The Independent Review turns these fifteen questions into a five-year model, stress tests and a board memo.</p>
 </div>
 <div class="cta-actions">
 <a class="btn btn-coral btn-lg" href="contact-review.html">Discuss an Independent Review →</a>
@@ -221,7 +279,7 @@
 <a href="contact-services.html">Ask about a project</a>
 </div></div>
 <div><h4>Contact</h4><div class="foot-links">
-<a href="mailto:hello@zellige.example">hello@zellige.example</a>
+<a href="mailto:info@zelligeschool.com">info@zelligeschool.com</a>
 <span>Taipei, Taiwan · serving schools across Asia</span>
 </div></div>
 </div>
@@ -229,5 +287,6 @@
 </div>
 </footer>
 <script src="site.js"></script>
+<script src="health-check.js"></script>
 </body>
 </html>

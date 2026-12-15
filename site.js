@@ -4,13 +4,25 @@
    and delete the preventDefault block below. */
 document.querySelectorAll('form[data-form]').forEach(function (form) {
   form.addEventListener('submit', function (e) {
-    if (!form.reportValidity()) return;
     e.preventDefault();
-    form.classList.add('done');
-    var sent = form.parentElement.querySelector('.sent');
-    if (sent) { sent.style.display = 'flex'; sent.scrollIntoView({ block: 'nearest' }); }
-    var note = document.getElementById('lockNote');
-    if (note) note.textContent = 'We\u2019ll take you through this on our call.';
+    if (!form.reportValidity()) return;
+    function showSent() {
+      form.classList.add('done');
+      var sent = form.parentElement.querySelector('.sent');
+      if (sent) { sent.style.display = 'flex'; sent.scrollIntoView({ block: 'nearest' }); }
+      var note = document.getElementById('lockNote');
+      if (note) note.textContent = 'We\u2019ll take you through this on our call.';
+    }
+    var action = form.getAttribute('action');
+    if (!action) { showSent(); return; } /* demo form: no endpoint yet */
+    var btn = form.querySelector('button[type="submit"]');
+    var err = form.querySelector('[role="alert"]');
+    if (err) err.hidden = true;
+    if (btn) { btn.disabled = true; btn.dataset.label = btn.textContent; btn.textContent = 'Sending\u2026'; }
+    fetch(action, { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' } })
+      .then(function (r) { if (!r.ok) throw new Error('send failed'); showSent(); })
+      .catch(function () { if (err) err.hidden = false; })
+      .then(function () { if (btn) { btn.disabled = false; btn.textContent = btn.dataset.label; } });
   });
 });
 document.querySelectorAll('[data-reset]').forEach(function (btn) {
@@ -53,7 +65,16 @@ document.querySelectorAll('[data-reset]').forEach(function (btn) {
     document.getElementById('hcForm').hidden = !done;
     var s = document.getElementById('hcScore'), a = document.getElementById('hcAnswers');
     if (s) s.value = String(score);
-    if (a) a.value = JSON.stringify(answers);
+    if (a) {
+      var Q = Array.prototype.map.call(document.querySelectorAll('.q > span:not(.num)'), function (x) { return x.textContent.trim(); });
+      var L = ['No', 'Partly', 'Yes'];
+      a.value = Q.map(function (q, i) { return (i + 1) + '. ' + q + ' \u2192 ' + (i in answers ? L[answers[i]] : '-'); }).join('\n');
+    }
+    var ar = document.getElementById('hcAreas');
+    if (ar) ar.value = AREAS.map(function (n, i) {
+      var x = answers[2 * i], y = answers[2 * i + 1];
+      return n + ': ' + (x === undefined || y === undefined ? '-' : Math.round((x + y) / 4 * 100));
+    }).join(', ');
   }
 
   opts.forEach(function (b) {
